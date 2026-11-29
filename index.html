@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tầm Vóc Lãnh Đạo — Tri Thức & Bản Lĩnh Tuổi 46</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Serif sang trọng) & Inter (Sans-serif sắc nét) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        exec: {
+                            bg: '#0B1120',
+                            card: '#111827',
+                            surface: '#1E293B',
+                            gold: '#D4AF37',
+                            goldLight: '#F59E0B',
+                            cyan: '#06B6D4',
+                            border: '#1F2937'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tinh chỉnh thanh cuộn và hiệu ứng chuyển cảnh mượt mà */
+        body {
+            background-color: #0B1120;
+            color: #F8FAFC;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 50%, #B45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .exec-card {
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.45) 0%, rgba(15, 23, 42, 0.85) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.14);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .exec-card:hover {
+            border-color: rgba(212, 175, 55, 0.45);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7), 0 0 15px -3px rgba(212, 175, 55, 0.12);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- Thông báo Toast (Thay thế alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header / Thanh điều hướng thượng lưu -->
+    <header class="sticky top-0 z-30 bg-[#0B1120]/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <!-- Thương hiệu cá nhân -->
+            <div class="flex items-center gap-3.5 cursor-pointer" onclick="switchTab('briefing')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-700/10 border border-amber-500/40 flex items-center justify-center shadow-inner">
+                    <i data-lucide="compass" class="w-5 h-5 text-amber-400"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wide gold-gradient-text">TẦM VÓC LÃNH ĐẠO</h1>
+                    <p class="text-xs text-slate-400 tracking-wider uppercase">Bản Lĩnh Tuổi 46 • Chiều Sâu Trí Tuệ</p>
+                </div>
+            </div>
+
+            <!-- Chỉ số rèn luyện & Điều khiển nhanh -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                <!-- Chuỗi ngày rèn luyện -->
+                <div class="flex items-center gap-2.5 bg-slate-900/90 border border-slate-800 px-3.5 py-2 rounded-xl" title="Chuỗi ngày duy trì đọc và suy ngẫm">
+                    <div class="p-1.5 rounded-lg bg-amber-500/10 text-amber-400">
+                        <i data-lucide="flame" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] text-slate-400 leading-none">Chuỗi rèn luyện</div>
+                        <div class="text-sm font-semibold text-slate-100 mt-0.5"><span id="streak-count">1</span> ngày liên tiếp</div>
+                    </div>
+                </div>
+
+                <!-- Tiến độ hôm nay -->
+                <div class="hidden md:flex items-center gap-2.5 bg-slate-900/90 border border-slate-800 px-3.5 py-2 rounded-xl">
+                    <div class="p-1.5 rounded-lg bg-cyan-500/10 text-cyan-400">
+                        <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] text-slate-400 leading-none">Đã thẩm thấu</div>
+                        <div class="text-sm font-semibold text-slate-100 mt-0.5"><span id="read-count">0</span> / <span id="total-articles-count">12</span> chuyên đề</div>
+                    </div>
+                </div>
+
+                <!-- Nút AI Viết Bài Mới Hôm Nay -->
+                <button onclick="openAiGeneratorModal()" class="flex items-center gap-2 bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl shadow-lg shadow-amber-500/25 transition-all active:scale-95">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>AI Viết Bài Mới</span>
+                </button>
+
+                <!-- Nút Cấu hình AI Key -->
+                <button onclick="openAiSettingsModal()" id="header-ai-settings-btn" class="relative p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-amber-400 rounded-xl transition-colors" title="Cấu hình Gemini API Key & Tự động tạo bài mỗi ngày">
+                    <i data-lucide="settings" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    <span id="ai-status-dot" class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-slate-600 border-2 border-[#0B1120]"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Thanh Navigation Tabs -->
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 sm:gap-6 overflow-x-auto border-t border-slate-800/50 text-sm">
+            <button onclick="switchTab('briefing')" id="tab-briefing" class="nav-tab py-3 px-2 border-b-2 border-amber-400 text-amber-400 font-medium whitespace-nowrap flex items-center gap-2 transition-colors">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Góc Nhìn Lãnh Đạo Hôm Nay</span>
+            </button>
+            <button onclick="switchTab('starters')" id="tab-starters" class="nav-tab py-3 px-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 font-medium whitespace-nowrap flex items-center gap-2 transition-colors">
+                <i data-lucide="message-square-quote" class="w-4 h-4"></i>
+                <span>Câu Chuyện Mở Lời Đắt Giá</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Giao Tiếp VIP</span>
+            </button>
+            <button onclick="switchTab('library')" id="tab-library" class="nav-tab py-3 px-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 font-medium whitespace-nowrap flex items-center gap-2 transition-colors">
+                <i data-lucide="bookmark" class="w-4 h-4"></i>
+                <span>Tủ Sách Tinh Hoa & Ghi Chú</span>
+                <span id="saved-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-amber-400 font-semibold">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- TAB 1: GÓC NHÌN LÃNH ĐẠO HÔM NAY -->
+        <section id="view-briefing" class="fade-in space-y-8">
+            
+            <!-- Lời chào & Châm ngôn khai mở -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-slate-900/60 border border-slate-800/90 rounded-2xl p-5 sm:p-6">
+                <div class="space-y-1.5 max-w-3xl">
+                    <div class="flex items-center gap-2 text-xs font-medium text-cyan-400 uppercase tracking-widest">
+                        <span id="current-date-display">Hôm nay</span>
+                        <span>•</span>
+                        <span>Không gian tĩnh tại dành riêng cho Nhà Lãnh Đạo</span>
+                    </div>
+                    <h2 class="font-serif text-xl sm:text-2xl text-slate-100 leading-snug">
+                        "Ở tuổi 46, sức mạnh của người làm chủ không nằm ở việc nói nhiều hơn, mà ở độ sâu của từng câu hỏi và sự điềm tĩnh trước biến số."
+                    </h2>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="text-right hidden sm:block">
+                        <div class="text-xs text-slate-400">Vị thế đối thoại</div>
+                        <div class="text-sm font-medium text-amber-400">Chủ Doanh Nghiệp Quảng Cáo</div>
+                    </div>
+                    <div class="w-11 h-11 rounded-full bg-slate-800 border border-amber-500/30 flex items-center justify-center text-amber-400 font-serif font-bold text-lg">
+                        46
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài Tiêu Điểm Trong Ngày (Featured Daily Insight) -->
+            <div id="featured-insight-container"></div>
+
+            <!-- Bộ lọc 4 Trụ Cột Tri Thức -->
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h3 class="font-serif text-lg sm:text-xl font-semibold text-slate-100 flex items-center gap-2">
+                        <span class="w-1.5 h-6 bg-amber-400 rounded-full inline-block"></span>
+                        Kho Tàng Tri Thức Theo 4 Trụ Cột
+                    </h3>
+                    <div class="relative w-full sm:w-64">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="search-input" oninput="filterArticles()" placeholder="Tìm chủ đề, từ khóa..." class="w-full bg-slate-900 border border-slate-800 focus:border-amber-500/60 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Các nút chọn Trụ cột -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-2" id="pillar-filters">
+                    <button onclick="setPillarFilter('all')" data-pillar="all" class="pillar-btn active bg-amber-500/15 text-amber-300 border border-amber-500/40 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all">
+                        Tất Cả Chuyên Đề (<span id="filter-count-all">12</span>)
+                    </button>
+                    <button onclick="setPillarFilter('ai-generated')" data-pillar="ai-generated" class="pillar-btn bg-slate-900 text-cyan-300 hover:text-cyan-200 border border-cyan-500/30 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+                        <span>✨ AI Mới Tạo (<span id="filter-count-ai">0</span>)</span>
+                    </button>
+                    <button onclick="setPillarFilter('strategy')" data-pillar="strategy" class="pillar-btn bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all">
+                        Tư Duy Chiến Lược & Quản Trị
+                    </button>
+                    <button onclick="setPillarFilter('negotiation')" data-pillar="negotiation" class="pillar-btn bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all">
+                        Đàm Phán & Giao Tiếp Tầm Cao
+                    </button>
+                    <button onclick="setPillarFilter('philosophy')" data-pillar="philosophy" class="pillar-btn bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all">
+                        Triết Lý Sống & Bản Lĩnh Tuổi 45+
+                    </button>
+                    <button onclick="setPillarFilter('innovation')" data-pillar="innovation" class="pillar-btn bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all">
+                        Xu Hướng Công Nghệ & Đổi Mới
+                    </button>
+                </div>
+            </div>
+
+            <!-- Danh sách thẻ bài viết -->
+            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- TAB 2: CÂU CHUYỆN MỞ LỜI ĐẮT GIÁ (HIGH-VALUE CONVERSATION STARTERS) -->
+        <section id="view-starters" class="hidden fade-in space-y-6">
+            <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/30 border border-cyan-500/25 rounded-2xl p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-2 max-w-3xl">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
+                            <i data-lucide="gem" class="w-3.5 h-3.5"></i> Vũ Khí Đối Thoại Dành Cho Chủ Doanh Nghiệp Quảng Cáo
+                        </span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-100">Câu Chuyện Mở Lời Đắt Giá</h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Khi ngồi cùng bàn trà với <strong class="text-amber-300">Hiệu trưởng</strong> hay <strong class="text-cyan-300">Chủ doanh nghiệp</strong>, những lời chào xã giao thông thường dễ trôi vào quên lãng. Hãy dùng những góc nhìn tinh tế dưới đây để định vị anh là một <span class="italic text-slate-200">Nhà tư vấn chiến lược thương hiệu</span> thay vì một người đi bán dịch vụ quảng cáo.
+                        </p>
+                    </div>
+                    <!-- Bộ lọc đối tượng giao tiếp -->
+                    <div class="flex bg-slate-950 p-1.5 rounded-xl border border-slate-800 shrink-0 self-start">
+                        <button onclick="filterStarters('all')" id="starter-filter-all" class="starter-filter-btn bg-amber-500 text-slate-950 font-semibold px-3.5 py-2 rounded-lg text-xs sm:text-sm transition-all">Tất Cả</button>
+                        <button onclick="filterStarters('principal')" id="starter-filter-principal" class="starter-filter-btn text-slate-400 hover:text-white font-medium px-3.5 py-2 rounded-lg text-xs sm:text-sm transition-all">Với Hiệu Trưởng</button>
+                        <button onclick="filterStarters('ceo')" id="starter-filter-ceo" class="starter-filter-btn text-slate-400 hover:text-white font-medium px-3.5 py-2 rounded-lg text-xs sm:text-sm transition-all">Với Chủ Doanh Nghiệp</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="starters-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- TAB 3: TỦ SÁCH TINH HOA & GHI CHÚ -->
+        <section id="view-library" class="hidden fade-in space-y-6">
+            <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-serif text-2xl font-bold text-amber-400">Tủ Sách Tinh Hoa & Sổ Tay Tâm Đắc</h2>
+                    <p class="text-slate-400 text-sm mt-1">Lưu giữ những bài viết chạm đến tư duy và những chiêm nghiệm riêng của anh sau mỗi lần đọc.</p>
+                </div>
+                <div class="flex items-center gap-3 text-sm">
+                    <span class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300">
+                        Đã lưu: <strong id="lib-saved-count" class="text-amber-400">0</strong> bài
+                    </span>
+                    <span class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300">
+                        Có ghi chú: <strong id="lib-noted-count" class="text-cyan-400">0</strong> bài
+                    </span>
+                </div>
+            </div>
+
+            <div id="library-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+    </main>
+
+    <!-- MODAL ĐỌC BÀI CHUYÊN SÂU (DISTRACTION-FREE READING VIEW) -->
+    <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md overflow-y-auto">
+        <div class="min-h-screen px-3 sm:px-6 py-6 sm:py-10 flex justify-center">
+            <div class="relative w-full max-w-3xl bg-[#0F172A] border border-amber-500/25 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+                
+                <!-- Thanh công cụ trên cùng của trình đọc -->
+                <div class="sticky top-0 z-20 bg-[#0F172A]/95 backdrop-blur border-b border-slate-800 px-5 sm:px-8 py-4 flex items-center justify-between gap-3">
+                    <button onclick="closeReader()" class="flex items-center gap-2 text-slate-400 hover:text-white text-sm font-medium transition-colors">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Quay lại</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <!-- Điều chỉnh cỡ chữ A- / A+ -->
+                        <div class="flex items-center bg-slate-900 border border-slate-800 rounded-lg p-0.5">
+                            <button onclick="changeFontSize(-1)" class="px-2.5 py-1 text-xs font-semibold text-slate-300 hover:text-amber-400 rounded-md transition-colors" title="Thu nhỏ chữ">A-</button>
+                            <span class="text-slate-700 text-xs">|</span>
+                            <button onclick="changeFontSize(1)" class="px-2.5 py-1 text-xs font-semibold text-slate-300 hover:text-amber-400 rounded-md transition-colors" title="Phóng to chữ">A+</button>
+                        </div>
+
+                        <!-- Nút Lưu Tủ Sách -->
+                        <button id="modal-bookmark-btn" onclick="toggleCurrentBookmark()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-medium transition-all">
+                            <i data-lucide="bookmark" class="w-4 h-4"></i>
+                            <span id="modal-bookmark-text">Lưu tinh hoa</span>
+                        </button>
+
+                        <!-- Nút Đóng -->
+                        <button onclick="closeReader()" class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Nội dung bài viết -->
+                <div class="p-6 sm:p-10 space-y-8 flex-1">
+                    <!-- Header bài viết -->
+                    <div class="space-y-4 border-b border-slate-800/80 pb-6">
+                        <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                            <span id="modal-pillar-badge" class="px-3 py-1 rounded-full font-semibold"></span>
+                            <span class="text-slate-500">•</span>
+                            <span id="modal-read-time" class="text-slate-400 flex items-center gap-1"></span>
+                        </div>
+                        <h1 id="modal-title" class="font-serif text-2xl sm:text-4xl font-bold text-slate-50 leading-tight"></h1>
+                        <p id="modal-subtitle" class="text-slate-400 text-base sm:text-lg italic font-serif"></p>
+                    </div>
+
+                    <!-- Thân bài (Điều chỉnh kích thước động) -->
+                    <div id="modal-body" class="space-y-5 text-slate-200 leading-relaxed text-base sm:text-lg font-normal"></div>
+
+                    <!-- Khối Ý Cốt Lõi (Key Takeaway) -->
+                    <div class="bg-gradient-to-br from-amber-500/10 to-amber-900/10 border-l-4 border-amber-400 rounded-r-xl p-5 sm:p-6 space-y-2">
+                        <div class="flex items-center gap-2 text-amber-400 font-semibold text-xs uppercase tracking-wider">
+                            <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                            <span>Ý Cốt Lõi Dành Cho Người Đứng Đầu</span>
+                        </div>
+                        <p id="modal-takeaway" class="text-slate-100 font-medium text-base sm:text-lg leading-relaxed"></p>
+                    </div>
+
+                    <!-- Khối Ứng Dụng Thực Tế (Practical Application) -->
+                    <div class="bg-cyan-950/25 border border-cyan-500/25 rounded-xl p-5 sm:p-6 space-y-2.5">
+                        <div class="flex items-center gap-2 text-cyan-400 font-semibold text-xs uppercase tracking-wider">
+                            <i data-lucide="briefcase" class="w-4 h-4"></i>
+                            <span>Ứng Dụng Trong Quản Trị & Đối Thoại Với Hiệu Trưởng / CEO</span>
+                        </div>
+                        <p id="modal-application" class="text-slate-200 text-sm sm:text-base leading-relaxed"></p>
+                    </div>
+
+                    <!-- Khối Câu Hỏi Mở Lời Đắt Giá (Dành riêng cho bài AI hoặc chuyên đề VIP) -->
+                    <div id="modal-vip-hook-box" class="hidden bg-slate-900/90 border border-amber-500/30 rounded-xl p-5 sm:p-6 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 text-amber-400 font-semibold text-xs uppercase tracking-wider">
+                                <i data-lucide="message-square-quote" class="w-4 h-4"></i>
+                                <span>Câu Hỏi Mở Lời Đắt Giá Khi Gặp Đối Tác VIP</span>
+                            </div>
+                            <button onclick="copyModalVipHook()" class="text-xs text-slate-400 hover:text-amber-300 flex items-center gap-1 transition-colors">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép
+                            </button>
+                        </div>
+                        <p id="modal-vip-hook" class="font-serif italic text-slate-100 text-base sm:text-lg leading-relaxed"></p>
+                    </div>
+
+                    <!-- Khối Ghi Chú Tâm Đắc (Personal Reflection Note - Auto Save) -->
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 sm:p-6 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label for="modal-note-input" class="flex items-center gap-2 text-slate-200 font-semibold text-sm">
+                                <i data-lucide="pen-tool" class="w-4 h-4 text-amber-400"></i>
+                                <span>Ghi Chú Tâm Đắc Của Anh</span>
+                            </label>
+                            <span id="note-save-status" class="text-xs text-slate-500 italic">Tự động lưu trên trình duyệt</span>
+                        </div>
+                        <textarea id="modal-note-input" rows="4" oninput="autoSaveNote()" placeholder="Ghi lại một ý tưởng cho chiến dịch sắp tới, một câu hỏi để hỏi Hiệu trưởng tuần này, hoặc một chiêm nghiệm cho riêng mình..." class="w-full bg-slate-950 border border-slate-800 focus:border-amber-500/50 rounded-xl p-3.5 text-sm sm:text-base text-slate-200 placeholder-slate-600 focus:outline-none transition-colors"></textarea>
+                    </div>
+                </div>
+
+                <!-- Footer điều hướng bài tiếp theo -->
+                <div class="bg-slate-950/80 border-t border-slate-800 px-6 sm:px-10 py-4 flex items-center justify-between">
+                    <span class="text-xs text-slate-500">Đã đánh dấu hoàn thành bài đọc này</span>
+                    <button onclick="openNextArticle()" class="flex items-center gap-2 text-amber-400 hover:text-amber-300 font-semibold text-sm transition-colors">
+                        <span>Đọc chuyên đề kế tiếp</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: AI VIẾT BÀI MỚI HÔM NAY (TOPIC SELECTOR & GENERATOR) -->
+    <div id="ai-generator-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+        <div class="min-h-screen px-4 py-8 flex items-center justify-center">
+            <div class="w-full max-w-2xl bg-[#0F172A] border border-amber-500/35 rounded-2xl shadow-2xl overflow-hidden fade-in">
+                <div class="px-6 py-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-slate-900 to-amber-950/20">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-lg sm:text-xl font-bold text-slate-100">AI Khởi Tạo Chuyên Đề Mới</h3>
+                            <p class="text-xs text-slate-400">Biên soạn riêng cho Chủ doanh nghiệp quảng cáo tuổi 46</p>
+                        </div>
+                    </div>
+                    <button onclick="closeAiGeneratorModal()" class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-5">
+                    <!-- Cảnh báo nếu chưa có API Key -->
+                    <div id="ai-key-warning" class="hidden bg-amber-500/10 border border-amber-500/35 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="text-xs sm:text-sm text-amber-200 flex items-start gap-2.5">
+                            <i data-lucide="key-round" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                            <span>Anh chưa nhập <strong>Gemini API Key</strong>. Vui lòng dán Key miễn phí để kích hoạt AI viết bài không giới hạn.</span>
+                        </div>
+                        <button onclick="closeAiGeneratorModal(); openAiSettingsModal();" class="shrink-0 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs px-3.5 py-2 rounded-lg transition-colors">
+                            Nhập Key Ngay
+                        </button>
+                    </div>
+
+                    <!-- Chọn chủ đề nhanh -->
+                    <div class="space-y-2.5">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">1. Chọn Trụ Cột Tư Duy Hôm Nay</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="ai-topic-presets">
+                            <button type="button" onclick="selectAiPreset(this, 'strategy', 'Tư duy chiến lược & Nâng tầm vị thế doanh nghiệp quảng cáo')" class="ai-preset-btn active text-left p-3 rounded-xl border border-amber-500/50 bg-amber-500/10 text-amber-200 text-xs sm:text-sm font-medium transition-all">
+                                🎯 Tư duy chiến lược & Nâng tầm vị thế
+                            </button>
+                            <button type="button" onclick="selectAiPreset(this, 'negotiation', 'Nghệ thuật đàm phán & Đối thoại tâm đắc cùng Hiệu trưởng')" class="ai-preset-btn text-left p-3 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 text-xs sm:text-sm font-medium transition-all">
+                                🏛️ Đàm phán & Đối thoại cùng Hiệu trưởng
+                            </button>
+                            <button type="button" onclick="selectAiPreset(this, 'strategy', 'Quản trị hệ thống, dòng tiền & Mở rộng doanh nghiệp B2B')" class="ai-preset-btn text-left p-3 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 text-xs sm:text-sm font-medium transition-all">
+                                📈 Quản trị & Mở rộng doanh nghiệp
+                            </button>
+                            <button type="button" onclick="selectAiPreset(this, 'innovation', 'Ứng dụng Công nghệ AI & Chuyển đổi số trong Giáo dục & Truyền thông')" class="ai-preset-btn text-left p-3 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 text-xs sm:text-sm font-medium transition-all">
+                                🚀 Công nghệ AI & Xu hướng Giáo dục
+                            </button>
+                            <button type="button" onclick="selectAiPreset(this, 'philosophy', 'Triết lý lãnh đạo, sự tĩnh tại & Bản lĩnh người đàn ông tuổi 45+')" class="ai-preset-btn sm:col-span-2 text-left p-3 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 text-xs sm:text-sm font-medium transition-all">
+                                🧭 Triết lý sống, khí chất & Bản lĩnh lãnh đạo tuổi 45+
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hoặc nhập chủ đề tùy chỉnh -->
+                    <div class="space-y-2">
+                        <label for="ai-custom-topic" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">2. Hoặc nhập tình huống / chủ đề riêng anh đang quan tâm (Tùy chọn)</label>
+                        <input type="text" id="ai-custom-topic" placeholder="Ví dụ: Cách thuyết phục Hiệu trưởng làm lại phòng truyền thống trường chuyên..." class="w-full bg-slate-950 border border-slate-800 focus:border-amber-500/60 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none">
+                    </div>
+
+                    <!-- Trạng thái đang tạo bài -->
+                    <div id="ai-loading-box" class="hidden bg-slate-900/90 border border-cyan-500/30 rounded-xl p-4 flex items-center gap-3.5">
+                        <div class="w-6 h-6 border-2 border-amber-400 border-t-transparent rounded-full animate-spin shrink-0"></div>
+                        <div class="space-y-0.5">
+                            <div class="text-sm font-semibold text-amber-300">Cố vấn AI đang chắt lọc luận điểm chuyên sâu...</div>
+                            <div class="text-xs text-slate-400">Quá trình này mất khoảng 5–8 giây để hoàn thiện bài phân tích chuẩn mực.</div>
+                        </div>
+                    </div>
+
+                    <!-- Nút hành động -->
+                    <div class="pt-2 flex items-center justify-end gap-3">
+                        <button onclick="closeAiGeneratorModal()" class="px-4 py-2.5 rounded-xl text-sm text-slate-400 hover:text-white transition-colors">Đóng</button>
+                        <button id="btn-trigger-ai-write" onclick="generateDailyAiArticle(false)" class="flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-sm px-6 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 transition-all active:scale-95">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Khởi Tạo Chuyên Đề Ngay</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: CẤU HÌNH AI & TỰ ĐỘNG HÓA MỖI NGÀY -->
+    <div id="ai-settings-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+        <div class="min-h-screen px-4 py-8 flex items-center justify-center">
+            <div class="w-full max-w-lg bg-[#0F172A] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden fade-in">
+                <div class="px-6 py-5 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="sliders" class="w-5 h-5 text-amber-400"></i>
+                        <h3 class="font-serif text-lg font-bold text-slate-100">Cấu Hình Trợ Lý AI Hằng Ngày</h3>
+                    </div>
+                    <button onclick="closeAiSettingsModal()" class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-5">
+                    <!-- Nhập Gemini API Key -->
+                    <div class="space-y-2">
+                        <label for="gemini-api-key-input" class="block text-xs font-semibold uppercase tracking-wider text-amber-400">Gemini API Key (Lưu bảo mật trên trình duyệt)</label>
+                        <div class="relative">
+                            <input type="password" id="gemini-api-key-input" placeholder="Dán mã AIzaSy... vào đây" class="w-full bg-slate-950 border border-slate-800 focus:border-amber-500/60 rounded-xl pl-4 pr-11 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none">
+                            <button type="button" onclick="toggleKeyVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200" title="Hiện/Ẩn mã Key">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Chưa có Key? Anh có thể lấy miễn phí trong 30 giây tại 
+                            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline font-medium inline-flex items-center gap-1">
+                                Google AI Studio <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </a> (Đăng nhập Gmail → bấm <em>Create API key</em> → sao chép và dán vào ô trên).
+                        </p>
+                    </div>
+
+                    <!-- Tùy chọn Tự động viết bài mới mỗi ngày -->
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 flex items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="text-sm font-semibold text-slate-100">Tự động viết 1 bài mới mỗi ngày</div>
+                            <div class="text-xs text-slate-400">Mỗi sáng khi mở ứng dụng sang ngày mới, AI sẽ tự động biên soạn sẵn 1 chuyên đề mới cho anh.</div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <input type="checkbox" id="auto-daily-toggle" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                        </label>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-between gap-3">
+                        <button onclick="clearAiKey()" class="text-xs text-rose-400 hover:text-rose-300 transition-colors">Xóa Key đã lưu</button>
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="closeAiSettingsModal()" class="px-4 py-2 rounded-xl text-sm text-slate-400 hover:text-white">Hủy</button>
+                            <button onclick="saveAiSettings()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl transition-colors">
+                                Lưu Cấu Hình
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 bg-[#080D19] py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <div>© 2026 Tầm Vóc Lãnh Đạo — Thiết kế chuyên biệt cho hành trình nâng tầm trí tuệ tuổi 46.</div>
+            <div class="flex items-center gap-4">
+                <span>Dữ liệu ghi chú được bảo mật cục bộ trên thiết bị của anh.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. KHO DỮ LIỆU TRI THỨC CHUYÊN SÂU (12 BÀI VIẾT CHỌN LỌC THEO 4 TRỤ CỘT)
+        // =========================================================================
+        const ARTICLES = [
+            {
+                id: 'art-1',
+                pillar: 'negotiation',
+                pillarName: 'Đàm Phán & Giao Tiếp Tầm Cao',
+                readTime: '4 phút đọc',
+                title: 'Bán "Sự An Tâm Về Di Sản" Thay Vì Bán Bảng Hiệu Hay Ấn Phẩm',
+                subtitle: 'Tâm lý học của những Hiệu trưởng lâu năm và Chủ doanh nghiệp thế hệ đầu.',
+                content: [
+                    'Trong ngành quảng cáo và truyền thông, sai lầm phổ biến nhất của các đơn vị cung cấp là nói quá nhiều về chất liệu, kích thước, độ phân giải hay chiết khấu. Nhưng khi đối diện với một Hiệu trưởng đã gắn bó 20 năm với ngôi trường, hoặc một Chủ doanh nghiệp tự tay gây dựng cơ nghiệp từ hai bàn tay trắng, thứ họ thực sự trăn trở không phải là mét vuông bạt hay chi phí thiết kế.',
+                    'Với một vị Hiệu trưởng, cổng trường, phòng truyền thống hay bộ nhận diện mới của nhà trường chính là "di sản" họ để lại cho các thế hệ học sinh và đồng nghiệp trước khi chuyển giao. Họ sợ sự phô trương lố bịch làm mất đi tính mô phạm, nhưng cũng e ngại sự cũ kỹ khiến nhà trường tụt hậu trong mắt phụ huynh.',
+                    'Với một Chủ doanh nghiệp, mỗi chiến dịch truyền thông là một lần họ đặt uy tín cá nhân lên bàn cân. Khi anh chuyển trục cuộc trò chuyện từ "Chúng tôi thi công hạng mục này rất sắc nét" sang "Làm thế nào để phụ huynh vừa bước qua cổng trường đã cảm nhận được triết lý giáo dục nhân văn của thầy?", vị thế của anh lập tức thay đổi từ người bán hàng thành người đồng kiến tạo.'
+                ],
+                takeaway: 'Khách hàng tầm cao không mua sản phẩm quảng cáo; họ mua sự bảo chứng cho uy tín và di sản tinh thần của chính họ.',
+                application: 'Trong cuộc gặp tới với Hiệu trưởng hoặc CEO, hãy dành 15 phút đầu tiên chỉ để hỏi về câu chuyện hình thành và giá trị cốt lõi họ tự hào nhất, sau đó mới đề xuất giải pháp truyền thông như một chiếc áo xứng tầm với giá trị đó.'
+            },
+            {
+                id: 'art-2',
+                pillar: 'philosophy',
+                pillarName: 'Triết Lý Sống & Bản Lĩnh Tuổi 45+',
+                readTime: '5 phút đọc',
+                title: 'Nghệ Thuật "Lùi Nửa Bước" Của Người Đàn Ông Tuổi 46',
+                subtitle: 'Từ sự hiếu thắng của tuổi trẻ sang sức mạnh tĩnh tại của người làm chủ.',
+                content: [
+                    'Ở tuổi 30, người làm kinh doanh thường chứng minh năng lực bằng tốc độ phản ứng, bằng việc tranh luận đến cùng để giành phần đúng, và bằng sự có mặt ở mọi khâu vận hành. Nhưng bước sang ngưỡng 46 — độ tuổi đã đủ va vấp thương trường lẫn thấu hiểu nhân tình — sự sắc sảo nếu không được bọc trong lớp nhung của sự điềm đạm sẽ dễ tạo ra rào cản vô hình với đối tác ngang tầm.',
+                    'Triết gia Khắc Kỷ (Stoicism) Marcus Aurelius từng viết: "Sự bình thản nội tâm không phải là trốn tránh sóng gió, mà là giữ cho bánh lái không rung lắc giữa tâm bão." Khi một đối tác lớn đưa ra yêu cầu khắt khe, hay một nhân sự cấp dưới mắc sai lầm trong khâu in ấn, người lãnh đạo bản lĩnh không phản ứng ngay lập tức.',
+                    'Khoảng lặng 3 giây trước khi cất lời chính là quyền lực mềm. Nó cho đối phương thấy anh đang lắng nghe thấu đáo, đồng thời giúp anh tách bạch giữa cảm xúc nhất thời và mục tiêu dài hạn của doanh nghiệp.'
+                ],
+                takeaway: 'Đỉnh cao của bản lĩnh tuổi trung niên là quyền năng kiểm soát phản ứng của chính mình trước mọi áp lực bên ngoài.',
+                application: 'Trong các cuộc thương thảo hợp đồng lớn, khi đối tác ép giá hoặc chê phương án, hãy mỉm cười, gật đầu ghi nhận và im lặng 3 giây trước khi đặt câu hỏi ngược lại về kỳ vọng thực sự của họ.'
+            },
+            {
+                id: 'art-3',
+                pillar: 'strategy',
+                pillarName: 'Tư Duy Chiến Lược & Quản Trị',
+                readTime: '4 phút đọc',
+                title: 'Thoát Khỏi "Bẫy Thợ Cả" Để Xây Dựng Doanh Nghiệp Tự Vận Hành',
+                subtitle: 'Chuyển dịch từ người giỏi nghề nhất công ty thành kiến trúc sư của hệ thống.',
+                content: [
+                    'Nhiều chủ doanh nghiệp quảng cáo và dịch vụ B2B đi lên từ chuyên môn vững vàng. Hệ quả là sau 10-15 năm, giám đốc vẫn là người phải duyệt từng file thiết kế cuối cùng, trực tiếp giải quyết từng sự cố thi công và giữ toàn bộ mối quan hệ khách hàng lớn.',
+                    'Khi anh còn làm thay phần việc của trưởng phòng, anh đang vô tình tước đi cơ hội trưởng thành của đội ngũ và tự trói mình vào sự vụ hàng ngày. Ở tuổi 46, quỹ thời gian và năng lượng của anh cần được đầu tư cho 3 việc không ai làm thay được: Định hướng chiến lược, Xây dựng văn hóa, và Kết nối những mối quan hệ chiến lược (như các Hiệu trưởng, Hiệp hội doanh nghiệp).',
+                    'Hãy thiết lập "Quy tắc 80%": Nếu một nhân sự cấp dưới có thể làm tốt một việc đạt 80% tiêu chuẩn của anh, hãy giao trọn quyền cho họ. 20% còn lại là học phí cần thiết để doanh nghiệp lớn lên mà không phụ thuộc vào sự có mặt của anh.'
+                ],
+                takeaway: 'Giá trị của người chủ không đo bằng số giờ anh trực tiếp làm việc, mà bằng mức độ trơn tru của công ty khi anh vắng mặt một tuần.',
+                application: 'Rà soát lại lịch làm việc tuần này: Gạch bỏ ít nhất 2 đầu việc mang tính chất "kiểm tra chi tiết" để giao cho quản lý cấp trung, dành thời gian đó cho một buổi cà phê chiến lược với đối tác mới.'
+            },
+            {
+                id: 'art-4',
+                pillar: 'innovation',
+                pillarName: 'Xu Hướng Công Nghệ & Đổi Mới',
+                readTime: '5 phút đọc',
+                title: 'Trường Học Trong Kỷ Nguyên AI: Góc Nhìn Khiến Hiệu Trưởng Nể Trọng',
+                subtitle: 'Những chuyển dịch ngầm trong giáo dục mà nhà quản lý trường học đang trăn trở.',
+                content: [
+                    'Các Hiệu trưởng ngày nay đang đứng trước một bài toán chưa từng có trong lịch sử giáo dục: Học sinh có thể dùng trí tuệ nhân tạo để giải bài tập trong 5 giây, trong khi chương trình và không gian học đường truyền thống vẫn vận hành theo tư duy của thế kỷ 20.',
+                    'Điều các Hiệu trưởng khao khát hiện nay không chỉ là tỷ lệ đỗ đạt, mà là xây dựng "Văn hóa học đường truyền cảm hứng" — nơi học sinh được rèn luyện tư duy phản biện, trí tuệ cảm xúc và niềm tự hào về ngôi trường mình theo học.',
+                    'Khi anh trò chuyện với một Hiệu trưởng về chủ đề này, anh không chỉ nói về chuyện làm bảng tin hay trang trí khuôn viên. Anh đang nói về "Không gian giáo dục trực quan" — biến từng hành lang, thư viện, sân trường thành những điểm chạm khơi gợi khát vọng học tập và bản sắc riêng của nhà trường.'
+                ],
+                takeaway: 'Am hiểu nỗi trăn trở thời đại của đối tác chính là chiếc chìa khóa mở ra mọi cánh cửa hợp tác bền vững.',
+                application: 'Khi gặp Hiệu trưởng, hãy chia sẻ góc nhìn về việc "biến không gian vật lý của trường học thành người thầy thứ hai" để giữ chân sự chú ý và khơi gợi niềm tự hào của học sinh trong kỷ nguyên số.'
+            },
+            {
+                id: 'art-5',
+                pillar: 'negotiation',
+                pillarName: 'Đàm Phán & Giao Tiếp Tầm Cao',
+                readTime: '4 phút đọc',
+                title: 'Kỹ Thuật "Lắng Nghe Tầng Sâu" & Phản Chiếu Giá Trị',
+                subtitle: 'Cách khiến những người có địa vị cảm thấy được thấu hiểu mà không cần nịnh bợ.',
+                content: [
+                    'Người có địa vị xã hội cao như Hiệu trưởng hay Chủ doanh nghiệp lớn rất nhạy cảm với những lời khen xã giao sáo rỗng. Họ nghe những lời tán dương mỗi ngày và nhanh chóng dựng lên hàng rào phòng vệ với những ai cố gắng lấy lòng họ.',
+                    'Thay vì khen "Trường thầy đẹp quá" hay "Công ty anh lớn quá", hãy sử dụng kỹ thuật "Quan sát chi tiết & Phản chiếu nỗ lực". Ví dụ: "Em để ý cách nhà trường bố trí góc trưng bày thành tích học sinh ngay sảnh chính rất tinh tế, không phô trương mà tạo động lực rất tốt cho các em khóa dưới. Chắc hẳn thầy đã tâm huyết rất nhiều để giữ được nếp văn hóa này."',
+                    'Lời nhận xét đi thẳng vào tâm huyết và tư duy quản trị của người đối diện sẽ ngay lập tức xóa nhòa khoảng cách khách - chủ, mở ra cuộc trò chuyện cởi mở ở tầm tri kỷ.'
+                ],
+                takeaway: 'Sự tôn trọng chân thành nhất dành cho người có tầm là nhìn thấy được chiều sâu tư duy ẩn sau những thành quả bề nổi của họ.',
+                application: 'Trước mỗi cuộc hẹn quan trọng, hãy dành 10 phút tìm hiểu một chi tiết đặc sắc về ngôi trường hoặc doanh nghiệp của đối tác để đưa vào câu mở đầu.'
+            },
+            {
+                id: 'art-6',
+                pillar: 'strategy',
+                pillarName: 'Tư Duy Chiến Lược & Quản Trị',
+                readTime: '5 phút đọc',
+                title: 'Bán Giá Trị Trọn Đời Thay Vì Cạnh Tranh Bằng Giá Rẻ',
+                subtitle: 'Chiến lược định vị cho doanh nghiệp quảng cáo trước sự cạnh tranh khốc liệt.',
+                content: [
+                    'Trong ngành quảng cáo, thi công và truyền thông, luôn có những đơn vị nhỏ sẵn sàng chào giá thấp hơn 20-30% bằng cách cắt giảm chất lượng vật tư hoặc bỏ mặc khâu bảo hành. Nếu bước vào cuộc đua giảm giá, doanh nghiệp sẽ tự bào mòn biên lợi nhuận và đánh mất uy tín.',
+                    'Các chủ doanh nghiệp lớn và các trường học uy tín thực chất rất sợ "rẻ mà rủi ro". Một bảng hiệu xuống cấp sau 6 tháng hay một sự kiện khai giảng gặp trục trặc kỹ thuật gây tổn hại đến hình ảnh của họ gấp trăm lần số tiền tiết kiệm được.',
+                    'Hãy đóng gói dịch vụ của anh thành "Giải pháp bảo chứng toàn diện": Cam kết tiến độ tuyệt đối, bảo hành định kỳ chủ động, và tư vấn thẩm mỹ đồng bộ. Khi đó, khách hàng sẽ trả tiền cho sự yên tâm tuyệt đối.'
+                ],
+                takeaway: 'Giá rẻ chỉ thu hút khách hàng nhất thời; sự chỉn chu và trách nhiệm đến cùng mới giữ chân những đối tác lớn.',
+                application: 'Thiết kế một "Gói chăm sóc & bảo trì định kỳ" dành riêng cho các trường học và doanh nghiệp thân thiết để tạo dòng tiền đều đặn và giữ mối liên hệ thường xuyên.'
+            },
+            {
+                id: 'art-7',
+                pillar: 'philosophy',
+                pillarName: 'Triết Lý Sống & Bản Lĩnh Tuổi 45+',
+                readTime: '4 phút đọc',
+                title: 'Triết Lý "Chiếc Cốc Rỗng" & Sự Khiêm Cung Của Người Từng Trải',
+                subtitle: 'Giữ cho tâm trí luôn tươi mới để không bao giờ trở nên bảo thủ.',
+                content: [
+                    'Rủi ro lớn nhất của người thành đạt ở độ tuổi ngoài 45 là "kinh nghiệm quá khứ biến thành định kiến hiện tại". Khi đã từng thắng lớn bằng một cách làm cũ, ta dễ có xu hướng bác bỏ những ý tưởng mới của nhân sự trẻ hoặc những góc nhìn lạ từ thị trường.',
+                    'Sự khiêm cung của người trưởng thành không phải là tự hạ thấp mình, mà là thái độ: "Tôi có trải nghiệm của thời đại tôi, nhưng tôi luôn tò mò muốn biết thế giới đang vận hành thế nào dưới góc nhìn của bạn."',
+                    'Chính tâm thế cởi mở này giúp anh dễ dàng kết nối với cả những vị Hiệu trưởng lớn tuổi giàu truyền thống lẫn những chủ doanh nghiệp trẻ thế hệ 9x đầy năng động.'
+                ],
+                takeaway: 'Kinh nghiệm là bệ phóng tuyệt vời nếu ta đứng trên nó để nhìn xa hơn, nhưng sẽ là nhà tù nếu ta chỉ ngồi bên trong để tự hào.',
+                application: 'Trong cuộc họp nội bộ tuần này, hãy là người phát biểu sau cùng. Lắng nghe toàn bộ ý kiến của đội ngũ trẻ trước khi đưa ra quyết định đúc kết.'
+            },
+            {
+                id: 'art-8',
+                pillar: 'innovation',
+                pillarName: 'Xu Hướng Công Nghệ & Đổi Mới',
+                readTime: '4 phút đọc',
+                title: 'AI Trong Ngành Sáng Tạo & Quảng Cáo: Đòn Bẩy Nâng Cao Biên Lợi Nhuận',
+                subtitle: 'Ứng dụng công nghệ thực tế để rút ngắn thời gian chốt phương án với khách hàng.',
+                content: [
+                    'Trước đây, để thuyết phục một Hiệu trưởng hoặc Chủ doanh nghiệp duyệt phương án cải tạo mặt tiền, phòng truyền thống hay bộ nhận diện thương hiệu, đội ngũ thiết kế mất từ 5 đến 7 ngày để dựng phối cảnh 3D.',
+                    'Ngày nay, nếu doanh nghiệp quảng cáo của anh biết kết hợp AI tạo sinh vào quy trình lên ý tưởng sơ bộ (concept visualization), anh có thể phác thảo ngay 3 phương án trực quan sinh động chỉ trong vài giờ, thậm chí điều chỉnh ngay trước mắt khách hàng.',
+                    'Công nghệ không thay thế bàn tay thi công lành nghề hay gu thẩm mỹ của anh, nhưng nó giúp khách hàng "nhìn thấy tương lai" nhanh hơn, từ đó ra quyết định ký hợp đồng nhanh hơn và giảm thiểu tối đa việc sửa đi sửa lại.'
+                ],
+                takeaway: 'Người chiến thắng không phải là AI, mà là người lãnh đạo biết dùng AI để phục vụ khách hàng nhanh hơn và tinh tế hơn đối thủ.',
+                application: 'Yêu cầu bộ phận thiết kế thử nghiệm dùng công cụ AI dựng trước 2-3 phương án phối cảnh không gian trực quan cho dự án chào thầu sắp tới.'
+            },
+            {
+                id: 'art-9',
+                pillar: 'negotiation',
+                pillarName: 'Đàm Phán & Giao Tiếp Tầm Cao',
+                readTime: '5 phút đọc',
+                title: 'Nghệ Thuật Kết Nối "Cầu Nối Giá Trị" Giữa Các Mối Quan Hệ',
+                subtitle: 'Trở thành trung tâm kết nối trong mạng lưới Hiệu trưởng và Doanh nhân.',
+                content: [
+                    'Ở vị thế của anh, tài sản vô giá nhất không chỉ là xưởng sản xuất hay đội ngũ, mà là danh bạ gồm hàng chục Hiệu trưởng các trường và hàng trăm Chủ doanh nghiệp đa ngành.',
+                    'Những người tầm cỡ luôn trân trọng người biết "kết nối đúng người, đúng nhu cầu" mà không vụ lợi trước mắt. Ví dụ: Một doanh nghiệp khách hàng của anh đang muốn làm chương trình học bổng CSR cho cộng đồng, và một vị Hiệu trưởng anh quen đang có những học sinh nghèo vượt khó cần hỗ trợ.',
+                    'Khi anh đứng ra làm nhịp cầu nối hai con người đó lại với nhau, anh không còn là một nhà cung cấp dịch vụ thông thường. Anh trở thành một "Người kiến tạo hệ sinh thái" được cả hai phía kính trọng và ưu tiên hàng đầu.'
+                ],
+                takeaway: 'Muốn nâng tầm vị thế bản thân, hãy trở thành điểm giao thoa mang lại lợi ích cho những người giỏi xung quanh mình.',
+                application: 'Liệt kê 2 đối tác doanh nghiệp và 2 Hiệu trưởng trong danh bạ của anh có thể bổ trợ giá trị cho nhau (hướng nghiệp, tài trợ học bổng, đồng hành sự kiện) và chủ động kết nối họ.'
+            },
+            {
+                id: 'art-10',
+                pillar: 'strategy',
+                pillarName: 'Tư Duy Chiến Lược & Quản Trị',
+                readTime: '4 phút đọc',
+                title: 'Quản Trị Dòng Tiền & Nguyên Tắc "Lợi Nhuận Là Sự Thật"',
+                subtitle: 'Tư duy tài chính tỉnh táo giúp doanh nghiệp B2B đứng vững qua mọi chu kỳ kinh tế.',
+                content: [
+                    'Nhiều doanh nghiệp quảng cáo, sự kiện và thi công rơi vào cảnh "doanh thu trên giấy rất lớn nhưng tài khoản luôn căng thẳng" vì bị chiếm dụng vốn qua các hợp đồng công nợ kéo dài.',
+                    'Ở tuổi 46, sự tăng trưởng bền vững quan trọng hơn doanh số ảo. Mỗi hợp đồng ký kết cần được soi chiếu qua 3 lăng kính: Biên lợi nhuận ròng thực tế, Tốc độ thu hồi tiền mặt, và Chi phí cơ hội của đội ngũ.',
+                    'Đừng ngại từ chối những đơn hàng lớn nhưng điều khoản thanh toán quá rủi ro. Sự dũng cảm nói "Không" với những hợp đồng bào mòn nguồn lực sẽ giải phóng năng lượng để anh phục vụ những khách hàng tử tế và sòng phẳng.'
+                ],
+                takeaway: 'Doanh thu là sự phù phiếm, lợi nhuận là sự tỉnh táo, còn dòng tiền dương mới là oxy của doanh nghiệp.',
+                application: 'Thiết lập quy chuẩn tạm ứng tối thiểu (ví dụ 50% khi ký hợp đồng) và chia mốc thanh toán rõ ràng theo tiến độ nghiệm thu cho tất cả các dự án mới.'
+            },
+            {
+                id: 'art-11',
+                pillar: 'philosophy',
+                pillarName: 'Triết Lý Sống & Bản Lĩnh Tuổi 45+',
+                readTime: '4 phút đọc',
+                title: 'Sức Khỏe Thể Chất & Khí Chất Của Người Đàn Ông Đứng Đầu',
+                subtitle: 'Phong thái đĩnh đạc bắt nguồn từ kỷ luật chăm sóc thân - tâm mỗi ngày.',
+                content: [
+                    'Trong giao tiếp tầm cao, trước khi anh cất lời, phong thái và năng lượng cơ thể của anh đã gửi đi thông điệp đầu tiên. Một người đàn ông tuổi 46 với dáng đi vững chãi, ánh mắt sáng, giọng nói trầm ấm và thần thái tỉnh táo luôn tạo ra cảm giác tin cậy tuyệt đối.',
+                    'Rượu bia tiếp khách từng được xem là công cụ làm ăn, nhưng ở giai đoạn này của cuộc đời, những cuộc đối thoại chất lượng nhất lại diễn ra bên tách trà sáng hoặc bữa trưa tinh gọn, nơi cả hai bên đều giữ được sự minh mẫn.',
+                    'Chăm sóc sức khỏe, duy trì vận động và đọc sách mỗi sáng không phải là việc cá nhân đơn thuần — đó là trách nhiệm của người thuyền trưởng đối với con tàu doanh nghiệp và gia đình.'
+                ],
+                takeaway: 'Khí chất không tự nhiên sinh ra; nó là kết quả tích lũy của những thói quen kỷ luật thầm lặng mỗi ngày.',
+                application: 'Duy trì nghi thức 20 phút buổi sáng: Không điện thoại mạng xã hội, chỉ có một tách trà/cà phê, đọc 1 chuyên đề tư duy và vận động nhẹ trước khi bắt đầu ngày làm việc.'
+            },
+            {
+                id: 'art-12',
+                pillar: 'innovation',
+                pillarName: 'Xu Hướng Công Nghệ & Đổi Mới',
+                readTime: '5 phút đọc',
+                title: 'Thương Hiệu Nhà Tuyển Dụng & Văn Hóa Nội Bộ: Nỗi Đau Chung Của Các CEO',
+                subtitle: 'Mở rộng biên độ dịch vụ quảng cáo từ "hướng ngoại" sang "truyền thông nội bộ".',
+                content: [
+                    'Hầu hết các chủ doanh nghiệp hiện nay đều đau đầu với bài toán giữ chân nhân sự giỏi. Họ nhận ra rằng lương thưởng chỉ giữ được người ta ở lại một thời gian, còn "Niềm tự hào khi làm việc tại công ty" mới giữ được trái tim họ.',
+                    'Đây là một thị trường ngách cực kỳ tiềm năng cho doanh nghiệp quảng cáo của anh: Tư vấn và thi công "Không gian văn hóa doanh nghiệp" (tường giá trị cốt lõi, bảng vinh danh nhân sự xuất sắc, không gian sáng tạo nội bộ).',
+                    'Khi anh gợi mở với một Chủ doanh nghiệp về cách biến văn phòng của họ thành nơi truyền cảm hứng làm việc cho nhân viên mỗi sáng, anh đang giải quyết đúng nỗi đau nhân sự của họ bằng chính thế mạnh nghề nghiệp của mình.'
+                ],
+                takeaway: 'Khi mở rộng góc nhìn từ "quảng cáo bán hàng" sang "xây dựng văn hóa tổ chức", thị trường của anh sẽ rộng mở gấp đôi.',
+                application: 'Chụp ảnh và đóng gói một hồ sơ năng lực (Portfolio) chuyên biệt về "Không gian văn hóa doanh nghiệp & Trường học" để mang theo trong các buổi gặp gỡ đối tác.'
+            }
+        ];
+
+        // =========================================================================
+        // 2. KHO CÂU CHUYỆN MỞ LỜI ĐẮT GIÁ (HIGH-VALUE CONVERSATION STARTERS)
+        // =========================================================================
+        const CONVERSATION_STARTERS = [
+            {
+                id: 'cs-1',
+                target: 'principal',
+                targetLabel: 'Dành cho Hiệu Trưởng',
+                context: 'Khi ngồi trà đạo hoặc thăm quan khuôn viên trường học',
+                hook: '“Thưa thầy/cô, em quan sát thấy các trường top đầu hiện nay không chỉ dạy kiến thức trong lớp, mà họ đang biến từng mét vuông hành lang và sân trường thành ‘không gian giáo dục thầm lặng’ để nuôi dưỡng niềm tự hào của học sinh. Với bề dày truyền thống của trường mình, điều gì ở ngôi trường này mà thầy/cô muốn mỗi em học sinh sau 10 năm ra trường vẫn nhớ mãi khi nhắc về?”',
+                whyItWorks: 'Câu hỏi chạm thẳng vào tâm huyết nghề giáo và di sản của người đứng đầu nhà trường. Nó mở ra cuộc trò chuyện sâu sắc về bản sắc trường học, tạo tiền đề tự nhiên để anh tư vấn về phòng truyền thống, bảng tin văn hóa hoặc nhận diện thương hiệu giáo dục.',
+                followUp: '“Từ câu chuyện thầy/cô vừa chia sẻ, em hình dung ngay đến cách mình có thể trực quan hóa những giá trị đó ngay tại khu vực sảnh đón tiếp để phụ huynh vừa bước vào đã cảm nhận được...”'
+            },
+            {
+                id: 'cs-2',
+                target: 'principal',
+                targetLabel: 'Dành cho Hiệu Trưởng',
+                context: 'Khi bàn về tuyển sinh và hình ảnh nhà trường trong mắt phụ huynh',
+                hook: '“Phụ huynh thế hệ mới bây giờ chọn trường cho con bằng cả lý trí lẫn cảm xúc ngay từ điểm chạm đầu tiên trước cổng trường. Theo góc nhìn của thầy/cô, đâu là sự khác biệt lớn nhất giữa triết lý giáo dục thực chất của trường mình với những gì phụ huynh bên ngoài đang hình dung?”',
+                whyItWorks: 'Giúp Hiệu trưởng nhận ra khoảng cách (nếu có) giữa chất lượng đào tạo bên trong và hình ảnh hiển thị bên ngoài — đúng vào chuyên môn cốt lõi của một chủ doanh nghiệp truyền thông quảng cáo.',
+                followUp: '“Nếu mình thu hẹp được khoảng cách nhận diện này bằng một hệ thống truyền thông trực quan chuẩn mực, công tác tuyển sinh mùa tới chắc chắn sẽ nhẹ nhàng và thu hút đúng tệp phụ huynh đồng điệu hơn.”'
+            },
+            {
+                id: 'cs-3',
+                target: 'ceo',
+                targetLabel: 'Dành cho Chủ Doanh Nghiệp',
+                context: 'Khi gặp gỡ tại hội doanh nhân, bàn tiệc hoặc cà phê sáng',
+                hook: '“Ở giai đoạn thị trường đang thanh lọc mạnh như hiện nay, nhiều anh em doanh nghiệp đang cắt giảm chi phí bề nổi để dồn lực cho giá trị cốt lõi. Với doanh nghiệp của anh, đâu là ‘lợi thế cạnh tranh ngầm’ mà khách hàng phải làm việc trực tiếp mới thấy được, chứ nhìn từ bên ngoài vẫn chưa nhận ra hết?”',
+                whyItWorks: 'Câu hỏi tôn vinh thực lực của chủ doanh nghiệp, đồng thời khơi gợi nhu cầu cần một người làm thương hiệu sắc bén giúp họ "hữu hình hóa" những giá trị ngầm đó ra thị trường.',
+                followUp: '“Tiếc nhất là có sản phẩm/dịch vụ tốt mà diện mạo thương hiệu chưa kể hết được tầm vóc đó. Có dịp anh em mình ngồi sâu hơn, em có vài góc nhìn thực tế từ ngành truyền thông có thể giúp anh làm bật điểm này lên.”'
+            },
+            {
+                id: 'cs-4',
+                target: 'ceo',
+                targetLabel: 'Dành cho Chủ Doanh Nghiệp',
+                context: 'Khi bàn về quản trị nhân sự và vận hành doanh nghiệp tuổi trung niên',
+                hook: '“Anh em mình làm chủ đến tầm này rồi, cái khó nhất không còn là kiếm thêm một đơn hàng, mà là làm sao để đội ngũ kế cận cảm nhận được khát vọng của mình mà tự chạy. Không gian làm việc và văn hóa nội bộ bên anh hiện tại đang truyền lửa cho anh em trẻ theo cách nào?”',
+                whyItWorks: 'Đánh trúng tâm lý của các CEO tuổi 40-55 đang muốn chuyển giao vận hành và giữ chân nhân tài. Mở ra hướng tư vấn về thiết kế không gian văn hóa doanh nghiệp và truyền thông nội bộ.',
+                followUp: '“Nhiều doanh nghiệp em từng triển khai không gian văn hóa nội bộ, chỉ cần thay đổi cách bài trí thông điệp và góc vinh danh trong văn phòng thôi mà khí thế làm việc của nhân sự khác hẳn.”'
+            },
+            {
+                id: 'cs-5',
+                target: 'principal',
+                targetLabel: 'Dành cho Hiệu Trưởng',
+                context: 'Khi đề cập đến kết nối doanh nghiệp & hướng nghiệp cho học sinh',
+                hook: '“Em làm việc với rất nhiều chủ doanh nghiệp địa phương và nhận thấy họ rất muốn đồng hành cùng các trường học uy tín thông qua các quỹ khuyến học hoặc chương trình trải nghiệm thực tế cho học sinh. Nhà trường mình có định hướng mở rộng những nhịp cầu kết nối doanh nhân như vậy trong năm học này không thưa thầy/cô?”',
+                whyItWorks: 'Định vị anh là một doanh nhân có tầm ảnh hưởng và mạng lưới quan hệ rộng, mang nguồn lực xã hội hóa về cho nhà trường thay vì chỉ đến để tìm kiếm hợp đồng.',
+                followUp: '“Nếu nhà trường có chủ trương, em rất sẵn lòng làm cầu nối giới thiệu một vài anh em doanh nghiệp tâm huyết với giáo dục đến giao lưu cùng thầy/cô.”'
+            }
+        ];
+
+        // =========================================================================
+        // 3. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ CỤC BỘ (LOCALSTORAGE)
+        // =========================================================================
+        const STORAGE_KEYS = {
+            BOOKMARKS: 'tvld_bookmarks_v1',
+            NOTES: 'tvld_notes_v1',
+            READ_HISTORY: 'tvld_read_v1',
+            STREAK: 'tvld_streak_v1',
+            FONT_SIZE: 'tvld_fontsize_v1',
+            AI_ARTICLES: 'tvld_ai_articles_v1',
+            API_KEY: 'tvld_gemini_key_v1',
+            AUTO_DAILY: 'tvld_auto_daily_v1',
+            LAST_AUTO_DATE: 'tvld_last_auto_date_v1'
+        };
+
+        let aiArticles = JSON.parse(localStorage.getItem(STORAGE_KEYS.AI_ARTICLES)) || [];
+
+        // Hợp nhất bài viết AI mới tạo (lên đầu danh sách) với 12 chuyên đề nền tảng
+        function getAllArticles() {
+            return [...aiArticles, ...ARTICLES];
+        }
+
+        let state = {
+            activeTab: 'briefing',
+            activePillar: 'all',
+            searchQuery: '',
+            starterFilter: 'all',
+            currentArticleId: null,
+            fontSizeLevel: parseInt(localStorage.getItem(STORAGE_KEYS.FONT_SIZE)) || 1,
+            bookmarks: JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKMARKS)) || [],
+            notes: JSON.parse(localStorage.getItem(STORAGE_KEYS.NOTES)) || {},
+            readIds: JSON.parse(localStorage.getItem(STORAGE_KEYS.READ_HISTORY)) || [],
+            apiKey: localStorage.getItem(STORAGE_KEYS.API_KEY) || '',
+            autoDaily: localStorage.getItem(STORAGE_KEYS.AUTO_DAILY) !== 'false',
+            selectedPresetPillar: 'strategy',
+            selectedPresetLabel: 'Tư duy chiến lược & Nâng tầm vị thế doanh nghiệp quảng cáo'
+        };
+
+        // =========================================================================
+        // 3.5 CÁC HÀM TIỆN ÍCH CỐT LÕI (NGÀY THÁNG, CHUỖI RÈN LUYỆN, BOOKMARK, GHI CHÚ)
+        // =========================================================================
+        function renderVietnameseDate() {
+            const now = new Date();
+            const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+            const dayName = days[now.getDay()];
+            const d = String(now.getDate()).padStart(2, '0');
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const y = now.getFullYear();
+            const el = document.getElementById('current-date-display');
+            if (el) el.textContent = `${dayName}, ${d}/${m}/${y}`;
+        }
+
+        function initStreak() {
+            const today = new Date().toISOString().split('T')[0];
+            const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+            let streakData = JSON.parse(localStorage.getItem(STORAGE_KEYS.STREAK)) || { count: 1, lastDate: today };
+
+            if (streakData.lastDate === yesterday) {
+                streakData.count += 1;
+                streakData.lastDate = today;
+            } else if (streakData.lastDate !== today) {
+                streakData.count = 1;
+                streakData.lastDate = today;
+            }
+
+            localStorage.setItem(STORAGE_KEYS.STREAK, JSON.stringify(streakData));
+            const el = document.getElementById('streak-count');
+            if (el) el.textContent = streakData.count;
+        }
+
+        function getPillarStyle(pillar) {
+            const styles = {
+                strategy: 'bg-amber-500/15 text-amber-300 border border-amber-500/30',
+                negotiation: 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30',
+                philosophy: 'bg-purple-500/15 text-purple-300 border border-purple-500/30',
+                innovation: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+            };
+            return styles[pillar] || 'bg-slate-800 text-slate-300 border border-slate-700';
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'bg-slate-900/95 border border-amber-500/40 text-slate-100 text-xs sm:text-sm px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 fade-in pointer-events-auto';
+            toast.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4 text-amber-400 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            if (window.lucide) lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function toggleBookmark(articleId, event) {
+            if (event) event.stopPropagation();
+            const idx = state.bookmarks.indexOf(articleId);
+            if (idx > -1) {
+                state.bookmarks.splice(idx, 1);
+                showToast('Đã bỏ khỏi Tủ sách tinh hoa');
+            } else {
+                state.bookmarks.push(articleId);
+                showToast('Đã lưu vào Tủ sách tinh hoa');
+            }
+            localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(state.bookmarks));
+            updateCounters();
+            renderFeaturedInsight();
+            renderArticles();
+            if (state.activeTab === 'library') renderLibrary();
+            if (state.currentArticleId === articleId) updateModalBookmarkBtn();
+        }
+
+        function toggleCurrentBookmark() {
+            if (state.currentArticleId) toggleBookmark(state.currentArticleId);
+        }
+
+        function updateModalBookmarkBtn() {
+            const btn = document.getElementById('modal-bookmark-btn');
+            const text = document.getElementById('modal-bookmark-text');
+            if (!btn || !text || !state.currentArticleId) return;
+            const isSaved = state.bookmarks.includes(state.currentArticleId);
+            if (isSaved) {
+                btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/15 text-amber-300 text-xs sm:text-sm font-medium transition-all';
+                text.textContent = 'Đã lưu';
+            } else {
+                btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:border-amber-500/40 text-slate-300 hover:text-amber-300 text-xs sm:text-sm font-medium transition-all';
+                text.textContent = 'Lưu tinh hoa';
+            }
+        }
+
+        function changeFontSize(delta) {
+            state.fontSizeLevel = Math.min(3, Math.max(0, state.fontSizeLevel + delta));
+            localStorage.setItem(STORAGE_KEYS.FONT_SIZE, state.fontSizeLevel);
+            applyFontSize();
+        }
+
+        function applyFontSize() {
+            const bodyEl = document.getElementById('modal-body');
+            if (!bodyEl) return;
+            const sizeClasses = [
+                'space-y-5 text-slate-200 leading-relaxed text-sm sm:text-base font-normal',
+                'space-y-5 text-slate-200 leading-relaxed text-base sm:text-lg font-normal',
+                'space-y-6 text-slate-200 leading-relaxed text-lg sm:text-xl font-normal',
+                'space-y-6 text-slate-200 leading-loose text-xl sm:text-2xl font-normal'
+            ];
+            bodyEl.className = sizeClasses[state.fontSizeLevel] || sizeClasses[1];
+        }
+
+        let noteSaveTimer = null;
+        function autoSaveNote() {
+            if (!state.currentArticleId) return;
+            const val = document.getElementById('modal-note-input').value;
+            const statusEl = document.getElementById('note-save-status');
+            if (statusEl) statusEl.textContent = 'Đang lưu...';
+            clearTimeout(noteSaveTimer);
+            noteSaveTimer = setTimeout(() => {
+                state.notes[state.currentArticleId] = val;
+                localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(state.notes));
+                if (statusEl) statusEl.textContent = 'Đã lưu tự động ✓';
+                renderArticles();
+            }, 350);
+        }
+
+        function copyStarterText(starterId) {
+            const item = CONVERSATION_STARTERS.find(s => s.id === starterId);
+            if (!item) return;
+            const cleanText = item.hook.replace(/[“”]/g, '');
+            const textarea = document.createElement('textarea');
+            textarea.value = cleanText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Đã sao chép câu chuyện mở lời VIP');
+            } catch (e) {}
+            document.body.removeChild(textarea);
+        }
+
+        // =========================================================================
+        // 4. RENDER GIAO DIỆN CHÍNH & CÁC CHUYÊN MỤC
+        // =========================================================================
+        function updateCounters() {
+            const allArts = getAllArticles();
+            document.getElementById('read-count').textContent = state.readIds.length;
+            document.getElementById('total-articles-count').textContent = allArts.length;
+            document.getElementById('saved-badge').textContent = state.bookmarks.length;
+            
+            const countAllEl = document.getElementById('filter-count-all');
+            const countAiEl = document.getElementById('filter-count-ai');
+            if (countAllEl) countAllEl.textContent = allArts.length;
+            if (countAiEl) countAiEl.textContent = aiArticles.length;
+
+            // Cập nhật chấm trạng thái API Key trên thanh công cụ
+            const dot = document.getElementById('ai-status-dot');
+            if (dot) {
+                dot.className = state.apiKey 
+                    ? 'absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0B1120]'
+                    : 'absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse border-2 border-[#0B1120]';
+            }
+        }
+
+        // Render Bài Tiêu Điểm Hôm Nay (Ưu tiên bài AI mới nhất của ngày hôm nay nếu có)
+        function renderFeaturedInsight() {
+            const allArts = getAllArticles();
+            const todayStr = new Date().toLocaleDateString('vi-VN');
+            const todayAiArticle = aiArticles.find(a => a.createdDate === todayStr);
+
+            let featured;
+            if (todayAiArticle) {
+                featured = todayAiArticle;
+            } else {
+                const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+                featured = allArts[dayOfYear % allArts.length];
+            }
+
+            const isBookmarked = state.bookmarks.includes(featured.id);
+
+            const container = document.getElementById('featured-insight-container');
+            container.innerHTML = `
+                <div class="relative overflow-hidden rounded-2xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-[#131C31] to-slate-950 p-6 sm:p-8 shadow-2xl">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+                    
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500 text-slate-950">
+                                <i data-lucide="crown" class="w-3.5 h-3.5"></i> Tâm Điểm Hôm Nay
+                            </span>
+                            ${featured.isAi ? `
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+                                    ✨ AI Mới Tạo • ${featured.createdDate}
+                                </span>
+                            ` : ''}
+                            <span class="px-3 py-1 rounded-full text-xs font-medium ${getPillarStyle(featured.pillar)}">
+                                ${featured.pillarName}
+                            </span>
+                        </div>
+                        <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i> ${featured.readTime}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-8 space-y-3">
+                            <h3 onclick="openReader('${featured.id}')" class="font-serif text-2xl sm:text-3xl font-bold text-white hover:text-amber-300 cursor-pointer transition-colors leading-snug">
+                                ${featured.title}
+                            </h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                ${featured.content[0]}
+                            </p>
+                            <div class="pt-2 flex flex-wrap items-center gap-3">
+                                <button onclick="openReader('${featured.id}')" class="inline-flex items-center gap-2 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 font-semibold text-sm px-5 py-2.5 rounded-xl transition-all">
+                                    <span>Đọc Chuyên Đề & Chiêm Nghiệm</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="openAiGeneratorModal()" class="inline-flex items-center gap-2 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 font-semibold text-sm px-4 py-2.5 rounded-xl transition-all">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+                                    <span>✨ AI Viết Bài Mới</span>
+                                </button>
+                                <button onclick="toggleBookmark('${featured.id}', event)" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-sm px-4 py-2.5 rounded-xl transition-all">
+                                    <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-400 text-amber-400' : ''}"></i>
+                                    <span>${isBookmarked ? 'Đã lưu' : 'Lưu'}</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-4 bg-slate-950/80 border border-slate-800/90 rounded-xl p-5 space-y-2.5">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                                <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Đúc Kết Nhanh
+                            </div>
+                            <p class="font-serif italic text-slate-200 text-sm sm:text-base leading-relaxed">
+                                “${featured.takeaway}”
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // Render danh sách bài viết
+        function renderArticles() {
+            const grid = document.getElementById('articles-grid');
+            const allArts = getAllArticles();
+            const filtered = allArts.filter(art => {
+                const matchPillar = state.activePillar === 'all' 
+                    || (state.activePillar === 'ai-generated' && art.isAi)
+                    || art.pillar === state.activePillar;
+                const q = state.searchQuery.toLowerCase().trim();
+                const matchSearch = !q || 
+                    art.title.toLowerCase().includes(q) || 
+                    art.subtitle.toLowerCase().includes(q) || 
+                    art.takeaway.toLowerCase().includes(q);
+                return matchPillar && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-slate-900/40 border border-slate-800 rounded-2xl space-y-3">
+                        <p class="text-slate-400 text-sm">${state.activePillar === 'ai-generated' ? 'Chưa có chuyên đề nào do AI khởi tạo. Anh hãy bấm nút bên dưới để AI viết bài đầu tiên!' : 'Không tìm thấy chuyên đề phù hợp với từ khóa của anh.'}</p>
+                        ${state.activePillar === 'ai-generated' ? `<button onclick="openAiGeneratorModal()" class="inline-flex items-center gap-2 bg-amber-500 text-slate-950 font-semibold text-xs px-4 py-2 rounded-xl">✨ AI Viết Bài Ngay</button>` : ''}
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(art => {
+                const isRead = state.readIds.includes(art.id);
+                const isBookmarked = state.bookmarks.includes(art.id);
+                const hasNote = Boolean(state.notes[art.id] && state.notes[art.id].trim().length > 0);
+
+                return `
+                    <article onclick="openReader('${art.id}')" class="exec-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between cursor-pointer group">
+                        <div class="space-y-3.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    ${art.isAi ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">✨ AI • ${art.createdDate}</span>` : ''}
+                                    <span class="text-[11px] font-medium px-2.5 py-1 rounded-lg ${getPillarStyle(art.pillar)}">
+                                        ${art.pillarName}
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    ${hasNote ? '<span title="Có ghi chú tâm đắc" class="p-1.5 rounded-lg bg-cyan-500/10 text-cyan-400"><i data-lucide="pen-tool" class="w-3.5 h-3.5"></i></span>' : ''}
+                                    <button onclick="toggleBookmark('${art.id}', event)" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-amber-400 transition-colors" title="Lưu vào Tủ sách tinh hoa">
+                                        <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-400 text-amber-400' : ''}"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <h4 class="font-serif text-lg sm:text-xl font-bold text-slate-100 group-hover:text-amber-300 transition-colors leading-snug">
+                                ${art.title}
+                            </h4>
+
+                            <p class="text-slate-400 text-sm line-clamp-3 leading-relaxed">
+                                ${art.subtitle} — ${art.content[0]}
+                            </p>
+                        </div>
+
+                        <div class="pt-5 mt-5 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                            <span class="text-slate-500 flex items-center gap-1.5">
+                                <i data-lucide="clock" class="w-3.5 h-3.5"></i> ${art.readTime}
+                                ${isRead ? '<span class="text-emerald-400 ml-2 flex items-center gap-1"><i data-lucide="check" class="w-3.5 h-3.5"></i> Đã đọc</span>' : ''}
+                            </span>
+                            <span class="text-amber-400 font-medium group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                                Đọc tiếp <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Render Câu Chuyện Mở Lời Đắt Giá
+        function renderStarters() {
+            const grid = document.getElementById('starters-grid');
+            const filtered = CONVERSATION_STARTERS.filter(item => 
+                state.starterFilter === 'all' || item.target === state.starterFilter
+            );
+
+            grid.innerHTML = filtered.map(item => {
+                const isPrincipal = item.target === 'principal';
+                const badgeClass = isPrincipal 
+                    ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30' 
+                    : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30';
+
+                return `
+                    <div class="exec-card rounded-2xl p-6 space-y-4 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full ${badgeClass}">
+                                    ${item.targetLabel}
+                                </span>
+                                <span class="text-xs text-slate-400 italic">${item.context}</span>
+                            </div>
+
+                            <div class="bg-slate-950/90 border-l-4 ${isPrincipal ? 'border-amber-400' : 'border-cyan-400'} rounded-r-xl p-4 sm:p-5">
+                                <p class="font-serif text-base sm:text-lg text-slate-100 leading-relaxed">
+                                    ${item.hook}
+                                </p>
+                            </div>
+
+                            <div class="space-y-2 text-sm">
+                                <div class="text-slate-300">
+                                    <strong class="text-amber-400 font-semibold">Tại sao câu này đắt giá:</strong> ${item.whyItWorks}
+                                </div>
+                                <div class="text-slate-400 bg-slate-900/80 p-3 rounded-xl border border-slate-800/80">
+                                    <strong class="text-cyan-400 font-semibold">Nhịp dẫn tiếp theo:</strong> <span class="italic">${item.followUp}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800/70 flex justify-end">
+                            <button onclick="copyStarterText('${item.id}')" class="inline-flex items-center gap-2 text-xs font-medium text-slate-300 hover:text-amber-300 bg-slate-900 hover:bg-slate-800 border border-slate-700 px-3.5 py-2 rounded-xl transition-colors">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Sao chép gợi ý mở lời</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Render Tủ Sách Tinh Hoa & Ghi Chú
+        function renderLibrary() {
+            const grid = document.getElementById('library-grid');
+            const allArts = getAllArticles();
+            const savedArticles = allArts.filter(art => 
+                state.bookmarks.includes(art.id) || (state.notes[art.id] && state.notes[art.id].trim().length > 0)
+            );
+
+            const notedCount = allArts.filter(art => state.notes[art.id] && state.notes[art.id].trim().length > 0).length;
+            document.getElementById('lib-saved-count').textContent = state.bookmarks.length;
+            document.getElementById('lib-noted-count').textContent = notedCount;
+
+            if (savedArticles.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-14 bg-slate-900/40 border border-slate-800 rounded-2xl space-y-3">
+                        <div class="w-12 h-12 rounded-full bg-slate-800 text-amber-400 flex items-center justify-center mx-auto">
+                            <i data-lucide="bookmark" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-lg text-slate-200">Tủ sách tinh hoa của anh đang chờ những dấu ấn đầu tiên</h3>
+                        <p class="text-slate-400 text-sm max-w-md mx-auto">Khi đọc bất kỳ chuyên đề nào, anh có thể nhấn "Lưu tinh hoa" hoặc viết lại vài dòng tâm đắc để lưu giữ tại đây.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            grid.innerHTML = savedArticles.map(art => {
+                const noteText = state.notes[art.id] || '';
+                const isBookmarked = state.bookmarks.includes(art.id);
+
+                return `
+                    <div onclick="openReader('${art.id}')" class="exec-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium px-2.5 py-1 rounded-lg ${getPillarStyle(art.pillar)}">${art.pillarName}</span>
+                                <span class="text-xs text-amber-400 flex items-center gap-1">
+                                    ${isBookmarked ? '<i data-lucide="bookmark" class="w-3.5 h-3.5 fill-amber-400"></i> Đã lưu' : ''}
+                                </span>
+                            </div>
+                            <h4 class="font-serif text-xl font-bold text-slate-100">${art.title}</h4>
+                            ${noteText ? `
+                                <div class="bg-slate-950 border border-cyan-500/30 rounded-xl p-4 space-y-1.5">
+                                    <div class="text-[11px] font-semibold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                                        <i data-lucide="pen-tool" class="w-3 h-3"></i> Ghi chú tâm đắc của anh:
+                                    </div>
+                                    <p class="text-sm text-slate-200 italic whitespace-pre-line">“${noteText}”</p>
+                                </div>
+                            ` : `<p class="text-sm text-slate-400 italic">“${art.takeaway}”</p>`}
+                        </div>
+                        <div class="text-xs text-amber-400 font-medium flex items-center justify-end gap-1 pt-2 border-t border-slate-800/70">
+                            <span>Mở lại bài viết & chỉnh sửa ghi chú</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 5. TƯƠNG TÁC ĐIỀU HƯỚNG, TRÌNH ĐỌC & GHI CHÚ
+        // =========================================================================
+        function switchTab(tabName) {
+            state.activeTab = tabName;
+            
+            // Cập nhật giao diện nút Tab
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('border-amber-400', 'text-amber-400');
+                btn.classList.add('border-transparent', 'text-slate-400');
+            });
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('border-transparent', 'text-slate-400');
+            activeBtn.classList.add('border-amber-400', 'text-amber-400');
+
+            // Hiển thị Section tương ứng
+            document.getElementById('view-briefing').classList.add('hidden');
+            document.getElementById('view-starters').classList.add('hidden');
+            document.getElementById('view-library').classList.add('hidden');
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+            if (tabName === 'library') renderLibrary();
+            if (tabName === 'starters') renderStarters();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setPillarFilter(pillar) {
+            state.activePillar = pillar;
+            document.querySelectorAll('.pillar-btn').forEach(btn => {
+                if (btn.dataset.pillar === pillar) {
+                    btn.className = 'pillar-btn active bg-amber-500/15 text-amber-300 border border-amber-500/40 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5';
+                } else if (btn.dataset.pillar === 'ai-generated') {
+                    btn.className = 'pillar-btn bg-slate-900 text-cyan-300 hover:text-cyan-200 border border-cyan-500/30 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5';
+                } else {
+                    btn.className = 'pillar-btn bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all';
+                }
+            });
+            renderArticles();
+        }
+
+        function filterArticles() {
+            state.searchQuery = document.getElementById('search-input').value;
+            renderArticles();
+        }
+
+        function filterStarters(target) {
+            state.starterFilter = target;
+            ['all', 'principal', 'ceo'].forEach(key => {
+                const btn = document.getElementById(`starter-filter-${key}`);
+                if (key === target) {
+                    btn.className = 'starter-filter-btn bg-amber-500 text-slate-950 font-semibold px-3.5 py-2 rounded-lg text-xs sm:text-sm transition-all';
+                } else {
+                    btn.className = 'starter-filter-btn text-slate-400 hover:text-white font-medium px-3.5 py-2 rounded-lg text-xs sm:text-sm transition-all';
+                }
+            });
+            renderStarters();
+        }
+
+        // Mở trình đọc bài chi tiết
+        function openReader(articleId) {
+            const article = getAllArticles().find(a => a.id === articleId);
+            if (!article) return;
+
+            state.currentArticleId = articleId;
+
+            // Đánh dấu đã đọc
+            if (!state.readIds.includes(articleId)) {
+                state.readIds.push(articleId);
+                localStorage.setItem(STORAGE_KEYS.READ_HISTORY, JSON.stringify(state.readIds));
+                updateCounters();
+                renderArticles();
+            }
+
+            // Điền nội dung vào Modal
+            const badge = document.getElementById('modal-pillar-badge');
+            badge.className = `px-3 py-1 rounded-full font-semibold ${getPillarStyle(article.pillar)}`;
+            badge.textContent = article.pillarName;
+
+            document.getElementById('modal-read-time').innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5"></i> ${article.readTime}`;
+            document.getElementById('modal-title').textContent = article.title;
+            document.getElementById('modal-subtitle').textContent = article.subtitle;
+
+            const bodyContainer = document.getElementById('modal-body');
+            bodyContainer.innerHTML = article.content.map(p => `<p>${p}</p>`).join('');
+            applyFontSize();
+
+            document.getElementById('modal-takeaway').textContent = article.takeaway;
+            document.getElementById('modal-application').textContent = article.application;
+
+            // Hiển thị Câu hỏi mở lời đắt giá nếu bài viết có trường vipHook
+            const vipBox = document.getElementById('modal-vip-hook-box');
+            if (article.vipHook) {
+                document.getElementById('modal-vip-hook').textContent = article.vipHook;
+                vipBox.classList.remove('hidden');
+            } else {
+                vipBox.classList.add('hidden');
+            }
+
+            // Nạp ghi chú cá nhân
+            document.getElementById('modal-note-input').value = state.notes[articleId] || '';
+            document.getElementById('note-save-status').textContent = 'Tự động lưu trên trình duyệt';
+
+            updateModalBookmarkBtn();
+
+            const modal = document.getElementById('reader-modal');
+            modal.classList.remove('hidden');
+            modal.scrollTop = 0;
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeReader() {
+            document.getElementById('reader-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+            if (state.activeTab === 'library') renderLibrary();
+            renderFeaturedInsight();
+        }
+
+        function openNextArticle() {
+            const allArts = getAllArticles();
+            const currentIndex = allArts.findIndex(a => a.id === state.currentArticleId);
+            const nextIndex = (currentIndex + 1) % allArts.length;
+            openReader(allArts[nextIndex].id);
+        }
+
+        function openRandomInsight() {
+            const allArts = getAllArticles();
+            const candidates = allArts.filter(a => a.id !== state.currentArticleId);
+            const randomArt = candidates[Math.floor(Math.random() * candidates.length)];
+            openReader(randomArt.id);
+        }
+
+        function copyModalVipHook() {
+            const text = document.getElementById('modal-vip-hook').textContent.replace(/[“”]/g, '');
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Đã sao chép câu mở lời VIP');
+            } catch (e) {}
+            document.body.removeChild(textarea);
+        }
+
+        // =========================================================================
+        // 6. TÍCH HỢP GEMINI API: TỰ ĐỘNG VIẾT BÀI MỚI MỖI NGÀY
+        // =========================================================================
+        function openAiGeneratorModal() {
+            const warningEl = document.getElementById('ai-key-warning');
+            if (!state.apiKey) {
+                warningEl.classList.remove('hidden');
+            } else {
+                warningEl.classList.add('hidden');
+            }
+            document.getElementById('ai-generator-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeAiGeneratorModal() {
+            document.getElementById('ai-generator-modal').classList.add('hidden');
+        }
+
+        function selectAiPreset(btnEl, pillar, label) {
+            state.selectedPresetPillar = pillar;
+            state.selectedPresetLabel = label;
+            document.querySelectorAll('.ai-preset-btn').forEach(b => {
+                b.className = 'ai-preset-btn text-left p-3 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 text-xs sm:text-sm font-medium transition-all' + (b.classList.contains('sm:col-span-2') ? ' sm:col-span-2' : '');
+            });
+            btnEl.className = 'ai-preset-btn active text-left p-3 rounded-xl border border-amber-500/50 bg-amber-500/10 text-amber-200 text-xs sm:text-sm font-medium transition-all' + (btnEl.classList.contains('sm:col-span-2') ? ' sm:col-span-2' : '');
+        }
+
+        function openAiSettingsModal() {
+            document.getElementById('gemini-api-key-input').value = state.apiKey;
+            document.getElementById('auto-daily-toggle').checked = state.autoDaily;
+            document.getElementById('ai-settings-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeAiSettingsModal() {
+            document.getElementById('ai-settings-modal').classList.add('hidden');
+        }
+
+        function toggleKeyVisibility() {
+            const input = document.getElementById('gemini-api-key-input');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function saveAiSettings() {
+            const keyVal = document.getElementById('gemini-api-key-input').value.trim();
+            const autoVal = document.getElementById('auto-daily-toggle').checked;
+
+            state.apiKey = keyVal;
+            state.autoDaily = autoVal;
+
+            localStorage.setItem(STORAGE_KEYS.API_KEY, keyVal);
+            localStorage.setItem(STORAGE_KEYS.AUTO_DAILY, autoVal);
+
+            updateCounters();
+            closeAiSettingsModal();
+            showToast(keyVal ? 'Đã lưu Gemini API Key thành công!' : 'Đã cập nhật cấu hình');
+
+            // Nếu vừa nhập Key và bật tự động, kiểm tra tạo bài hôm nay ngay
+            if (keyVal && autoVal) {
+                checkAutoDailyGeneration();
+            }
+        }
+
+        function clearAiKey() {
+            state.apiKey = '';
+            localStorage.removeItem(STORAGE_KEYS.API_KEY);
+            document.getElementById('gemini-api-key-input').value = '';
+            updateCounters();
+            showToast('Đã xóa API Key khỏi trình duyệt');
+        }
+
+        // Gọi trực tiếp Gemini API (gemini-2.5-flash) với Structured JSON Output
+        async function generateDailyAiArticle(isAutoBackground = false) {
+            if (!state.apiKey) {
+                if (!isAutoBackground) {
+                    closeAiGeneratorModal();
+                    openAiSettingsModal();
+                    showToast('Anh vui lòng nhập Gemini API Key để kích hoạt AI');
+                }
+                return;
+            }
+
+            const customTopic = document.getElementById('ai-custom-topic')?.value.trim();
+            const topicDescription = customTopic || state.selectedPresetLabel;
+            const pillarCode = state.selectedPresetPillar || 'strategy';
+
+            const pillarNamesMap = {
+                strategy: 'Tư Duy Chiến Lược & Quản Trị',
+                negotiation: 'Đàm Phán & Giao Tiếp Tầm Cao',
+                philosophy: 'Triết Lý Sống & Bản Lĩnh Tuổi 45+',
+                innovation: 'Xu Hướng Công Nghệ & Đổi Mới'
+            };
+
+            const loadingBox = document.getElementById('ai-loading-box');
+            const submitBtn = document.getElementById('btn-trigger-ai-write');
+
+            if (!isAutoBackground && loadingBox && submitBtn) {
+                loadingBox.classList.remove('hidden');
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else if (isAutoBackground) {
+                showToast('✨ Trợ lý AI đang biên soạn bài viết mới cho ngày hôm nay...');
+            }
+
+            const systemPrompt = `Bạn là một Cố vấn Chiến lược Cấp cao và Triết gia Kinh doanh. Độc giả duy nhất của bạn là một người đàn ông Việt Nam 46 tuổi, trình độ đại học, là Chủ doanh nghiệp ngành Quảng cáo & Truyền thông trực quan, thường xuyên giao tiếp và đàm phán với các Hiệu trưởng trường học và Chủ doanh nghiệp lớn.
+Hãy viết một chuyên đề sâu sắc, chững chạc, thực chiến, tuyệt đối tránh sáo rỗng hay lý thuyết sách giáo khoa. Ngôn ngữ điềm đạm, sắc sảo, tôn trọng trí tuệ và vị thế của người làm chủ tuổi trung niên.`;
+
+            const existingTitles = getAllArticles().slice(0, 8).map(a => a.title).join('; ');
+            const userPrompt = `Hãy biên soạn 1 bài phân tích chuyên sâu hoàn toàn mới về chủ đề: "${topicDescription}".
+Lưu ý: Không trùng lặp ý tưởng với các bài đã có gần đây (${existingTitles}).
+Yêu cầu cấu trúc JSON gồm:
+- title: Tiêu đề đắt giá, gợi mở tư duy lãnh đạo.
+- subtitle: Câu dẫn phụ ngắn gọn, sâu sắc.
+- readTime: Thời gian đọc (ví dụ: "5 phút đọc").
+- content: Mảng gồm 4 đoạn văn phân tích chuyên sâu (4 luận điểm thực chiến rõ ràng, có chiều sâu tâm lý và chiến lược).
+- takeaway: 1 câu đúc kết cốt lõi sắc bén dành cho người đứng đầu.
+- application: Hướng dẫn ứng dụng thực tế ngay vào việc quản trị doanh nghiệp quảng cáo hoặc khi ngồi bàn trà với Hiệu trưởng / CEO.
+- vipHook: 1 câu hỏi mở lời nguyên văn đắt giá, tinh tế để anh dùng trực tiếp khi giao tiếp với Hiệu trưởng hoặc Chủ doanh nghiệp.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            title: { type: "STRING" },
+                            subtitle: { type: "STRING" },
+                            readTime: { type: "STRING" },
+                            content: {
+                                type: "ARRAY",
+                                items: { type: "STRING" }
+                            },
+                            takeaway: { type: "STRING" },
+                            application: { type: "STRING" },
+                            vipHook: { type: "STRING" }
+                        },
+                        required: ["title", "subtitle", "readTime", "content", "takeaway", "application", "vipHook"]
+                    }
+                }
+            };
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    const errData = await response.json().catch(() => ({}));
+                    throw new Error(errData?.error?.message || `Lỗi kết nối API (${response.status})`);
+                }
+
+                const result = await response.json();
+                const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!rawJson) throw new Error('Không nhận được nội dung hợp lệ từ AI.');
+
+                const parsed = JSON.parse(rawJson);
+                const todayFormatted = new Date().toLocaleDateString('vi-VN');
+                const todayIso = new Date().toISOString().split('T')[0];
+
+                const newArticle = {
+                    id: 'ai-' + Date.now(),
+                    isAi: true,
+                    createdDate: todayFormatted,
+                    pillar: pillarCode,
+                    pillarName: pillarNamesMap[pillarCode] || 'Tư Duy Chiến Lược & Quản Trị',
+                    readTime: parsed.readTime || '5 phút đọc',
+                    title: parsed.title,
+                    subtitle: parsed.subtitle,
+                    content: Array.isArray(parsed.content) && parsed.content.length > 0 ? parsed.content : [parsed.takeaway],
+                    takeaway: parsed.takeaway,
+                    application: parsed.application,
+                    vipHook: parsed.vipHook
+                };
+
+                aiArticles.unshift(newArticle);
+                localStorage.setItem(STORAGE_KEYS.AI_ARTICLES, JSON.stringify(aiArticles));
+                localStorage.setItem(STORAGE_KEYS.LAST_AUTO_DATE, todayIso);
+
+                if (document.getElementById('ai-custom-topic')) {
+                    document.getElementById('ai-custom-topic').value = '';
+                }
+
+                updateCounters();
+                renderFeaturedInsight();
+                renderArticles();
+
+                if (!isAutoBackground) {
+                    closeAiGeneratorModal();
+                    openReader(newArticle.id);
+                    showToast('✨ Đã khởi tạo chuyên đề mới thành công!');
+                } else {
+                    showToast('✨ Đã cập nhật bài viết mới cho ngày hôm nay!');
+                }
+            } catch (error) {
+                console.error(error);
+                showToast('Lỗi AI: ' + error.message);
+            } finally {
+                if (loadingBox && submitBtn) {
+                    loadingBox.classList.add('hidden');
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+            }
+        }
+
+        // Tự động kiểm tra nếu sang ngày mới & đã có API Key thì tự viết 1 bài mới
+        function checkAutoDailyGeneration() {
+            if (!state.apiKey || !state.autoDaily) return;
+            const todayIso = new Date().toISOString().split('T')[0];
+            const lastAutoDate = localStorage.getItem(STORAGE_KEYS.LAST_AUTO_DATE);
+
+            if (lastAutoDate !== todayIso) {
+                // Luân phiên trụ cột tự động theo ngày trong tuần
+                const weeklyRotation = [
+                    { pillar: 'philosophy', label: 'Triết lý lãnh đạo, sự tĩnh tại & Bản lĩnh người đàn ông tuổi 45+' },
+                    { pillar: 'strategy', label: 'Tư duy chiến lược & Nâng tầm vị thế doanh nghiệp quảng cáo' },
+                    { pillar: 'negotiation', label: 'Nghệ thuật đàm phán & Đối thoại tâm đắc cùng Hiệu trưởng' },
+                    { pillar: 'innovation', label: 'Ứng dụng Công nghệ AI & Chuyển đổi số trong Giáo dục & Truyền thông' },
+                    { pillar: 'strategy', label: 'Quản trị hệ thống, dòng tiền & Mở rộng doanh nghiệp B2B' },
+                    { pillar: 'negotiation', label: 'Nghệ thuật kết nối mạng lưới Chủ doanh nghiệp & Hiệu trưởng' },
+                    { pillar: 'philosophy', label: 'Tái tạo năng lượng & Chiêm nghiệm chiến lược tuần mới' }
+                ];
+                const pick = weeklyRotation[new Date().getDay()];
+                state.selectedPresetPillar = pick.pillar;
+                state.selectedPresetLabel = pick.label;
+
+                setTimeout(() => {
+                    generateDailyAiArticle(true);
+                }, 1200);
+            }
+        }
+
+        // Đóng modal bằng phím ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!document.getElementById('reader-modal').classList.contains('hidden')) closeReader();
+                if (!document.getElementById('ai-generator-modal').classList.contains('hidden')) closeAiGeneratorModal();
+                if (!document.getElementById('ai-settings-modal').classList.contains('hidden')) closeAiSettingsModal();
+            }
+        });
+
+        // Khởi chạy ứng dụng
+        window.addEventListener('DOMContentLoaded', () => {
+            renderVietnameseDate();
+            initStreak();
+            updateCounters();
+            renderFeaturedInsight();
+            renderArticles();
+            renderStarters();
+            lucide.createIcons();
+            checkAutoDailyGeneration();
+        });
+    </script>
+</body>
+</html>
